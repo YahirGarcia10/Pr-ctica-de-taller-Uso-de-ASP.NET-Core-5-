@@ -1,0 +1,167 @@
+﻿@{
+    ViewData["Title"] = "Inicio - Sistema de Biblioteca";
+}
+
+<div class="text-center">
+    <div class="hero-section py-5">
+        <h1 class="display-3 fw-bold text-primary mb-3">
+            <i class="bi bi-book"></i> Biblioteca Digital
+        </h1>
+        <p class="lead text-muted mb-4">
+            Sistema de Gestión de Biblioteca
+        </p>
+        <p class="fs-5 mb-5">
+            Administra tu colección de libros, préstamos y miembros de manera eficiente
+        </p>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a asp-controller="Books" asp-action="Index" class="btn btn-primary btn-lg px-5 py-3 shadow">
+                <i class="bi bi-bookshelf"></i> Explorar Catálogo
+            </a>
+        }
+        else
+        {
+            <div class="d-flex gap-3 justify-content-center">
+                <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-primary btn-lg px-5 py-3 shadow">
+                    <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+                </a>
+                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-primary btn-lg px-5 py-3">
+                    <i class="bi bi-person-plus"></i> Registrarse
+                </a>
+            </div>
+        }
+    </div>
+
+    <hr class="my-5" />
+
+    <div class="row g-4 py-4" id="statsSection">
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card p-4 text-center border rounded shadow-sm bg-primary text-white">
+                <i class="bi bi-book" style="font-size: 2.5rem;"></i>
+                <h2 class="mt-2" id="totalBooks">0</h2>
+                <p class="mb-0">Libros Total</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card p-4 text-center border rounded shadow-sm bg-success text-white">
+                <i class="bi bi-bookmark-check" style="font-size: 2.5rem;"></i>
+                <h2 class="mt-2" id="availableBooks">0</h2>
+                <p class="mb-0">Disponibles</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card p-4 text-center border rounded shadow-sm bg-warning text-white">
+                <i class="bi bi-arrow-clockwise" style="font-size: 2.5rem;"></i>
+                <h2 class="mt-2" id="borrowedBooks">0</h2>
+                <p class="mb-0">Prestados</p>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card p-4 text-center border rounded shadow-sm bg-info text-white">
+                <i class="bi bi-calendar-check" style="font-size: 2.5rem;"></i>
+                <h2 class="mt-2" id="activeLoans">0</h2>
+                <p class="mb-0">Préstamos Activos</p>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-5" />
+
+    <div class="row g-4 py-5">
+        <div class="col-md-4">
+            <div class="feature-card p-4 h-100 border rounded shadow-sm">
+                <i class="bi bi-search text-primary" style="font-size: 3rem;"></i>
+                <h3 class="mt-3">Catálogo Digital</h3>
+                <p class="text-muted">
+                    Busca libros por título, autor, categoría o ISBN con búsqueda avanzada
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card p-4 h-100 border rounded shadow-sm">
+                <i class="bi bi-calendar-plus text-primary" style="font-size: 3rem;"></i>
+                <h3 class="mt-3">Gestión de Préstamos</h3>
+                <p class="text-muted">
+                    Registra préstamos, devoluciones y envía recordatorios automáticos
+                </p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card p-4 h-100 border rounded shadow-sm">
+                <i class="bi bi-graph-up text-primary" style="font-size: 3rem;"></i>
+                <h3 class="mt-3">Reportes y Estadísticas</h3>
+                <p class="text-muted">
+                    Genera reportes de uso, libros más populares y estadísticas mensuales
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-5" />
+
+    <div class="categories-section py-5">
+        <h2 class="mb-4">Categorías Populares</h2>
+        <div class="row g-3 justify-content-center">
+            @{
+                var categories = new[]
+                {
+                    new { Name = "Ficción", Icon = "bi-book", Color = "text-primary" },
+                    new { Name = "Ciencia", Icon = "bi-robot", Color = "text-success" },
+                    new { Name = "Historia", Icon = "bi-clock-history", Color = "text-warning" },
+                    new { Name = "Tecnología", Icon = "bi-laptop", Color = "text-info" },
+                    new { Name = "Arte", Icon = "bi-palette", Color = "text-danger" },
+                    new { Name = "Negocios", Icon = "bi-graph-up", Color = "text-purple" }
+                };
+            }
+            
+            @foreach (var category in categories)
+            {
+                <div class="col-md-2 col-sm-4 col-6">
+                    <div class="category-card p-3 text-center border rounded">
+                        <i class="bi @category.Icon @category.Color" style="font-size: 2rem;"></i>
+                        <p class="mt-2 mb-0">@category.Name</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-radius: 15px;
+        padding: 3rem 1rem;
+    }
+    .feature-card:hover {
+        transform: translateY(-5px);
+        transition: transform 0.3s ease;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1) !important;
+    }
+    .stat-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.15) !important;
+        transition: all 0.3s ease;
+    }
+    .category-card:hover {
+        transform: translateY(-3px);
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        background-color: #f8f9fa;
+    }
+    .text-purple { color: #6f42c1; }
+</style>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.getElementById('totalBooks').textContent = '156';
+                document.getElementById('availableBooks').textContent = '89';
+                document.getElementById('borrowedBooks').textContent = '42';
+                document.getElementById('activeLoans').textContent = '25';
+            }, 500);
+        });
+    </script>
+}
